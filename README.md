@@ -1,61 +1,66 @@
-### Custom SVG Chart
+# Custom SVG Chart for Qlik Sense
 
-Create visualization based in SVG files.
+A Qlik Sense visualization extension that turns SVG templates into data-driven custom visual objects.
 
-See the changes [here](https://github.com/WedersonCD/customSVGChart/blob/main/CHANGELOG.MD "Changed Log"), updated in 2026-03-28.
+## Project goal
 
-### SVG input modes
+Give BI developers more control over how measures are displayed beyond standard chart types. Designers can build a visual template in SVG, define text placeholders, and bind those placeholders to Qlik measures.
 
-------------
-The extension now supports 3 ways to provide the SVG template:
+## Technology stack
 
-1) `SVG Public URL`
- - Keep the current behavior and load a SVG from a public URL.
- - You can use external links.
- - You can also refer to the Qlik content folder using this path: `http://{your_qlik_sense_server}/content/{your_svg_file_name}.svg`
- - In Qlik Sense Desktop you can use: `http://localhost:4848/content/default/{your_svg_file_name}.svg`
+- JavaScript, jQuery and AMD module loading.
+- Qlik Sense Extension API, property panel and hypercube layout.
+- SVG markup and Qlik measure expressions.
 
-2) `SVG RAW TEXT`
- - Paste the SVG markup directly in the property panel.
- - The field also accepts expressions, so you can generate the SVG text dynamically if needed.
+## Technical approach
 
-3) `From Template folder`
- - Select one of the bundled SVG templates available inside the extension `SVG Template Samples` folder.
- - This is useful when you want to test or reuse the packaged samples without hosting the SVG somewhere else.
+- Read the measure results from the Qlik hypercube's grand totals.
+- Associate each configured measure with a placeholder in the SVG.
+- Replace placeholders and render the resulting SVG when the extension paints.
+- Support three input modes: a URL, raw SVG text (including expression-generated text), and bundled templates.
 
-### How to use
+Only use trusted SVG markup, URLs and Qlik expressions. The accessibility of external URLs depends on the environment's security and network settings.
 
-------------
-1) Create a SVG file with hold place labels. 
- - Don't use special characters for the hold placer;
- - The sample bellow was create with Power Point.
-    
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/Tutorial_Image_Hold_Place.png?raw=true)
+## Installation
 
-2)Add the SVG in the content folder.
- - On Qilk Sense Desktop the folder path is :'Documents\Qlik\Sense\Content\Default'
- - On Qlik Sense Enterprise you can update the file in the QMC.
+Package the extension's files with the QEXT file at the ZIP root and import using the supported Qlik Sense extension installation workflow. Add **Custom SVG Chart** to a sheet.
 
-3)Add the extension into a Qlik sheet.
+See [CHANGELOG.MD](CHANGELOG.MD) for release details.
 
-4)In the SVG section of the extension choose the input mode that you want to use.
- - Use `SVG Public URL` to load a file from a public URL.
- - Use `SVG RAW TEXT` to paste the `<svg>` markup or an expression that returns it.
- - Use `From Template folder` to choose one of the bundled SVG templates.
+## SVG input modes
 
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/Tutorial_Image_SVG_Link.png?raw=true)
+| Mode | Description |
+| --- | --- |
+| SVG Public URL | Reference an accessible SVG file, including one hosted in a Qlik content library. |
+| SVG RAW TEXT | Paste the SVG markup or use an expression returning SVG text. |
+| From Template folder | Select one of the bundled templates in the [SVG Template Samples](<SVG Template Samples/>) folder. |
 
-5)Add a new measure on the extension and put the place holder label create before in the 'Place Holder Value' propertie.
+Example content-library URLs:
 
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/Tutorial_Imagem_ADD_Measure.png?raw=true)
+- Qlik Sense Enterprise: `https://<your-sense-server>/content/<library>/<file>.svg`
+- Qlik Sense Desktop: `http://localhost:4848/content/default/<file>.svg`
 
-### Samples
+## Usage
 
-------------
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/3_sample_image.png?raw=true)
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/second_sample_image.png?raw=true)
-![](https://github.com/WedersonCD/customSVGChart/blob/main/SVG%20Template%20Samples/first_sample_image.png?raw=true)
+1. Create an SVG containing distinct placeholder labels. Avoid special characters in the placeholder name. The example was prepared in PowerPoint.
 
-### Sugestions or Issues
+![Example SVG with placeholder labels](<SVG Template Samples/Tutorial_Image_Hold_Place.png>)
 
-If you found some bug in the extesion or have some improve tip, pls open a Issues in github or send a e-mail to: wedersoncabral@gmail.com. 
+2. If using a content-library URL, upload the SVG to an authorized Qlik content library; for Desktop, use the local default content folder.
+3. Add the extension to a Qlik sheet, choose the SVG input mode, and configure the corresponding URL, markup or template.
+
+![SVG input configuration](<SVG Template Samples/Tutorial_Image_SVG_Link.png>)
+
+4. Add a measure and enter the matching placeholder label in the **Place Holder Value** property.
+
+![Measure placeholder configuration](<SVG Template Samples/Tutorial_Imagem_ADD_Measure.png>)
+
+## Samples
+
+![Sample visualization 1](<SVG Template Samples/3_sample_image.png>)
+![Sample visualization 2](<SVG Template Samples/second_sample_image.png>)
+![Sample visualization 3](<SVG Template Samples/first_sample_image.png>)
+
+## Feedback
+
+Open a GitHub issue for bugs or feature suggestions. See [LICENSE](LICENSE) for licensing.
